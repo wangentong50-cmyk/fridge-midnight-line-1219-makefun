@@ -31,7 +31,20 @@ function checkMargin(text: string, cap: number): number {
   return margin;
 }
 
+function checkDetectiveShape(text: string): void {
+  const beats = ["like a detective", "cold light", "leftover cake confess", "it was me"];
+  let cursor = -1;
+  for (const beat of beats) {
+    const at = text.indexOf(beat);
+    if (at < 0) throw new Error(`missing detective beat "${beat}"`);
+    if (at <= cursor) throw new Error(`detective beat "${beat}" is out of order`);
+    cursor = at;
+  }
+  if (!text.endsWith("was me.")) throw new Error("the self-confession must close the line");
+}
+
 validate(ENTRY);
+checkDetectiveShape(ENTRY);
 console.log(`Margin under the ${MAX_CHARS}-char gate: ${checkMargin(ENTRY, MAX_CHARS)} chars`);
 const out = process.env.ENTRY_OUT ?? "/output/entry.txt";
 mkdirSync(dirname(out), { recursive: true });
